@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plumeo · Souviens-toi de chaque livre</title>
+<meta name="claude:search" content="Site vitrine de Plumeo, une app iPhone pour les lecteurs de livres papier. La page présente le scan de code-barres, les citations, le minuteur avec flamme quotidienne, les relectures et les récaps, avec des captures de l'app, une vidéo et les formules Gratuit et Plus. Style landing page d'app, ciel violet du soir et papier crème.">
+<meta name="description" content="Plumeo range tes livres papier : scan du code-barres, citations en photo, séries, relectures et une flamme de lecture quotidienne. Gratuit sur iPhone.">
+<meta name="apple-itunes-app" content="app-id=6846949698">
+<meta name="theme-color" content="#F9F6F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Plumeo · Souviens-toi de chaque livre">
+<meta property="og:description" content="Scanne tes livres, garde tes plus belles phrases et lis un peu chaque jour. Gratuit sur iPhone.">
+<meta property="og:image" content="assets/poster.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#F9F6F0; --card:#F2ECE1; --sheet:#FFFDF8; --line:#E5DEC9;
+  --ink:#1C1B18; --mute:#5C584F; --green:#2E5A44; --terra:#C85A32; --terra-ink:#A63A1E;
+  --dusk-1:#211344; --dusk-2:#46205F; --dusk-3:#9B3F5E; --peach:#FFC98A;
+  --serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --r-lg:28px; --r-md:18px;
+  --stagger-dur:500ms; --stagger-distance:12px; --stagger-stagger:60ms; --stagger-blur:3px;
+  --stagger-ease:cubic-bezier(0.22,1,0.36,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){ --bg:#141311; --card:#1E1C19; --sheet:#1E1C19; --line:#34302A; --ink:#EDE7DA; --mute:#A8A193; --green:#6FB08C; --terra:#E07A52; --terra-ink:#E8916C; }
+}
+:root[data-theme=dark]{color-scheme:dark; --bg:#141311; --card:#1E1C19; --sheet:#1E1C19; --line:#34302A; --ink:#EDE7DA; --mute:#A8A193; --green:#6FB08C; --terra:#E07A52; --terra-ink:#E8916C; }
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--sheet);padding:10px 14px;border-radius:10px}
+
+/* Navigation: the only floating layer, so the only one with material */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+@media (prefers-reduced-transparency: reduce){.nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 1.25rem/1 var(--serif);min-height:44px}
+.brand img{width:32px;height:32px}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:.9375rem;border-radius:10px}
+.nav ul a:hover{background:var(--card)}
+.nav .get{margin-left:6px}
+@media (max-width:760px){.nav ul{display:none}.nav .get{margin-left:auto}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 1rem/1 var(--sans);text-decoration:none;transition:transform .2s var(--stagger-ease),background-color .2s}
+.btn:active{transform:scale(.97)}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.btn-small{min-height:44px;padding:0 16px;font-size:.9375rem}
+.btn-light{background:#fff;color:#1D1238}
+.btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px}
+
+/* Hero: the one loud moment, the colours of the app icon */
+.hero{position:relative;overflow:hidden;color:#fff;background:
+  radial-gradient(120% 80% at 85% 110%, rgba(255,140,110,.45), transparent 60%),
+  linear-gradient(160deg,var(--dusk-1) 0%,var(--dusk-2) 55%,var(--dusk-3) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:0}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 32% 8%,#fff9 50%,transparent),
+  radial-gradient(1.5px 1.5px at 58% 22%,#fff6 50%,transparent),radial-gradient(1px 1px at 80% 12%,#fffa 50%,transparent),
+  radial-gradient(1px 1px at 92% 40%,#fff7 50%,transparent),radial-gradient(1.5px 1.5px at 6% 62%,#fff5 50%,transparent),
+  radial-gradient(1px 1px at 44% 48%,#fff6 50%,transparent)}
+.hero-copy{padding-bottom:72px}
+.hero-icon{width:84px;height:84px;filter:drop-shadow(0 12px 24px rgba(10,0,30,.45));margin-bottom:26px}
+.eyebrow{font:600 .8125rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--peach);margin:0 0 14px}
+.hero h1{font:700 clamp(2.6rem,6vw,4.4rem)/1.02 var(--serif);letter-spacing:-.02em;margin:0 0 20px}
+.hero h1 em{font-style:italic;color:var(--peach);font-weight:600}
+.hero .lede{font-size:1.1875rem;line-height:1.5;color:rgba(255,255,255,.88);max-width:30em;margin:0 0 30px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .note{margin:18px 0 0;font-size:.9375rem;color:rgba(255,255,255,.78)}
+.hero-phones{position:relative;height:100%;min-height:520px;align-self:end}
+.hero-phones .phone{position:absolute;bottom:-90px}
+.hero-phones .p1{width:min(290px,62%);left:8%;z-index:2}
+.hero-phones .p2{width:min(250px,52%);right:2%;bottom:-40px;transform:rotate(6deg);opacity:.96}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px}
+  .hero-copy{padding-bottom:12px}
+  .hero-phones{min-height:430px}
+  .hero-phones .p1{left:6%;width:240px}.hero-phones .p2{right:4%;width:205px}
+}
+
+/* Phone frame */
+.phone{aspect-ratio:600/1301;border-radius:40px;padding:9px;background:#0f0e0d;box-shadow:0 30px 60px -20px rgba(20,10,30,.45),0 0 0 1px rgba(255,255,255,.06) inset}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:31px;background:var(--bg)}
+
+/* Features */
+section{scroll-margin-top:70px}
+.feature{padding:110px 0;border-bottom:1px solid var(--line)}
+.feature .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.feature.flip .copy{order:2}
+.feature h2,.sec-title{font:700 clamp(2rem,4.2vw,3rem)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 18px}
+.feature .copy p{color:var(--mute);font-size:1.125rem;margin:0 0 16px;max-width:30em}
+.kicker{font:600 .8125rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--terra-ink);margin:0 0 12px}
+.points{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.points li{display:flex;gap:12px;align-items:flex-start}
+.points svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--green)}
+.visual{display:flex;justify-content:center;gap:22px;align-items:flex-end}
+.visual .phone{width:min(270px,46%)}
+.visual .phone.lift{transform:translateY(-36px)}
+@media (max-width:860px){
+  .feature{padding:72px 0}
+  .feature .wrap{grid-template-columns:1fr;gap:40px}
+  .feature.flip .copy{order:0}
+  .visual .phone{width:min(230px,46%)}
+}
+
+/* Quote card, built in HTML so the words stay real text */
+.quote-stage{position:relative;display:grid;place-items:center;min-height:440px;border-radius:var(--r-lg);background:linear-gradient(160deg,#C85A32,#A9442A);padding:40px;overflow:hidden}
+.page-lines{position:absolute;inset:34px 40px;opacity:.16;background:repeating-linear-gradient(#fff 0 10px,transparent 10px 30px)}
+.qcard{position:relative;max-width:340px;background:#FFFDF8;color:#1C1B18;border-radius:6px;padding:34px 30px 26px;transform:rotate(-3deg);box-shadow:0 24px 50px -18px rgba(60,15,0,.55)}
+.qcard blockquote{margin:0;font:italic 500 clamp(1.15rem,2.6vw,1.5rem)/1.35 var(--serif)}
+.qcard blockquote mark{background:linear-gradient(transparent 55%,#FFD38A 55%);color:inherit;padding:0 2px}
+.qcard figcaption{margin-top:18px;font-size:.9375rem;color:#5C584F}
+.qcard figcaption b{display:block;color:#1C1B18;font-weight:600}
+.qcard .brandmark{position:absolute;right:18px;bottom:16px;font:700 .8125rem var(--serif);color:#A63A1E}
+
+/* Stamp: the page's one playful motion */
+.stamp-stage{position:relative;width:min(420px,90%);box-shadow:0 30px 60px -28px rgba(60,30,0,.4);border-radius:var(--r-md)}
+.stamp-stage img{border-radius:var(--r-md)}
+.stamp{position:absolute;right:12%;bottom:12%;font:800 clamp(1.3rem,3vw,1.9rem)/1 var(--sans);letter-spacing:.06em;color:#C8461F;border:4px solid #C8461F;border-radius:10px;padding:8px 14px;background:rgba(255,248,238,.85);transform:rotate(-10deg)}
+.js .stamp{opacity:0;transform:rotate(-10deg) scale(1.9)}
+.js .is-shown .stamp{opacity:1;transform:rotate(-10deg) scale(1);transition:transform .38s cubic-bezier(.3,1.6,.5,1) .25s,opacity .12s linear .25s}
+@media (prefers-reduced-motion: reduce){.js .stamp{opacity:1;transform:rotate(-10deg);transition:none!important}}
+
+/* Video */
+.video{padding:110px 0;text-align:center;background:var(--card)}
+.video p{color:var(--mute);margin:0 auto 34px;max-width:34em}
+.video-frame{width:min(420px,100%);margin:0 auto;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.45);background:#000}
+.video-frame video{width:100%;height:auto;aspect-ratio:4/5}
+
+/* Plans */
+.plans{padding:110px 0}
+.plans .intro{text-align:center;max-width:40em;margin:0 auto 48px}
+.plans .intro p{color:var(--mute);font-size:1.125rem;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:880px;margin:0 auto}
+.plan{border-radius:var(--r-lg);padding:32px;background:var(--sheet);border:1px solid var(--line)}
+.plan h3{font:700 1.625rem/1.1 var(--serif);margin:0 0 6px}
+.plan .sub{color:var(--mute);margin:0 0 22px}
+.plan.plus{background:linear-gradient(160deg,var(--dusk-1),var(--dusk-2) 70%,#6E2F63);color:#fff;border:0}
+.plan.plus .sub{color:rgba(255,255,255,.8)}
+.plan.plus .points svg{color:var(--peach)}
+.plan .badge{display:inline-block;font:700 .75rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--peach);color:#3A1E00;margin-bottom:14px}
+.plans .fine{text-align:center;color:var(--mute);font-size:.9375rem;margin:26px auto 0;max-width:40em}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{padding:20px 0 110px}
+.faq .list{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font:600 1.125rem/1.3 var(--sans);padding:14px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translateY(-3px);transition:transform .25s var(--stagger-ease)}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.faq details p{margin:0 0 20px;color:var(--mute);max-width:40em}
+@media (prefers-reduced-motion: reduce){.faq summary::after{transition:none}}
+
+/* Final call */
+.final{color:#fff;text-align:center;padding:100px 0;background:linear-gradient(160deg,var(--dusk-1),var(--dusk-2) 60%,var(--dusk-3))}
+.final img{width:96px;height:96px;margin:0 auto 22px;filter:drop-shadow(0 12px 24px rgba(10,0,30,.45))}
+.final h2{font:700 clamp(2.2rem,5vw,3.4rem)/1.05 var(--serif);margin:0 0 12px}
+.final p{color:rgba(255,255,255,.85);margin:0 0 30px;font-size:1.125rem}
+.final .cta-row{justify-content:center}
+
+footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));font-size:.875rem;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute)}
+footer .legal{flex-basis:100%;margin:0}
+
+/* transitions.dev · Texts reveal (adapted: triggered on scroll) */
+.js .t-stagger-line{opacity:0;transform:translateY(var(--stagger-distance));filter:blur(var(--stagger-blur));
+  transition:opacity var(--stagger-dur) var(--stagger-ease),transform var(--stagger-dur) var(--stagger-ease),filter var(--stagger-dur) var(--stagger-ease)}
+.js .t-stagger-line--2{transition-delay:var(--stagger-stagger)}
+.js .t-stagger-line--3{transition-delay:calc(var(--stagger-stagger)*2)}
+.js .t-stagger-line--4{transition-delay:calc(var(--stagger-stagger)*3)}
+.js .t-stagger.is-shown .t-stagger-line{opacity:1;transform:translateY(0);filter:blur(0)}
+@media (prefers-reduced-motion: reduce){.js .t-stagger-line{transition:none!important;opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Plumeo, haut de page"><img src="assets/icone.png" alt="" width="32" height="32">Plumeo</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#scan">Fonctionnalités</a></li>
+        <li><a href="#video">Vidéo</a></li>
+        <li><a href="#plus">Plumeo Plus</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ink btn-small get" href="https://apps.apple.com/app/id6846949698">Télécharger</a>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="hero" id="top">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy t-stagger">
+      <img class="hero-icon t-stagger-line" src="assets/icone.png" alt="Icône de l'app Plumeo" width="84" height="84">
+      <p class="eyebrow t-stagger-line t-stagger-line--2">L'app des livres papier</p>
+      <h1 class="t-stagger-line t-stagger-line--2">Souviens-toi de <em>chaque</em> livre.</h1>
+      <p class="lede t-stagger-line t-stagger-line--3">Scanne tes livres, garde tes plus belles phrases et lis un peu chaque jour. Plumeo range ta bibliothèque et allume une flamme à chaque séance de lecture.</p>
+      <div class="cta-row t-stagger-line t-stagger-line--4">
+        <a class="btn btn-light" href="https://apps.apple.com/app/id6846949698">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Télécharger sur l'App Store
+        </a>
+        <a class="btn btn-ghost" href="#video">Voir la vidéo</a>
+      </div>
+      <p class="note t-stagger-line t-stagger-line--4">Gratuit sur iPhone · Android bientôt</p>
+    </div>
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone p2"><img src="assets/minuteur.webp" alt="" width="600" height="1301"></div>
+      <div class="phone p1"><img src="assets/accueil.webp" alt="" width="600" height="1301"></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="scan">
+  <div class="wrap">
+    <div class="copy t-stagger">
+      <p class="kicker t-stagger-line">Bibliothèque</p>
+      <h2 class="t-stagger-line t-stagger-line--2">Scanne. C'est rangé.</h2>
+      <p class="t-stagger-line t-stagger-line--3">Vise le code-barres au dos du livre : le titre, l'auteur et la couverture arrivent tout seuls. En librairie, Plumeo te dit tout de suite si tu l'as déjà.</p>
+      <ul class="points t-stagger-line t-stagger-line--4">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>À lire, en cours, lu ou abandonné, en un geste</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Vue couvertures ou vue étagère</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Import depuis Goodreads ou Babelio</li>
+      </ul>
+    </div>
+    <div class="visual">
+      <div class="phone"><img src="assets/bibliotheque.webp" alt="La bibliothèque Plumeo : 186 livres affichés en couvertures, avec les filtres Tous, En cours et Lus." width="600" height="1301" loading="lazy"></div>
+      <div class="phone lift"><img src="assets/import.webp" alt="L'écran d'import : choisir les livres à garder depuis un fichier Goodreads." width="600" height="1301" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip" id="citations">
+  <div class="wrap">
+    <div class="copy t-stagger">
+      <p class="kicker t-stagger-line">Citations</p>
+      <h2 class="t-stagger-line t-stagger-line--2">Garde les phrases qui comptent.</h2>
+      <p class="t-stagger-line t-stagger-line--3">Prends la page en photo, surligne la phrase du doigt : elle devient une citation, rangée avec son livre et sa page. Partage-la en carte, en story ou à tes amis.</p>
+    </div>
+    <div class="quote-stage" role="img" aria-label="Exemple de carte citation : « Aimer ou avoir aimé, cela suffit. » Victor Hugo, Les Misérables.">
+      <div class="page-lines" aria-hidden="true"></div>
+      <figure class="qcard" aria-hidden="true">
+        <blockquote><mark>Aimer ou avoir aimé, cela suffit.</mark> Ne demandez rien ensuite.</blockquote>
+        <figcaption><b>Victor Hugo</b>Les Misérables · p. 376</figcaption>
+        <span class="brandmark">Plumeo</span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="flamme">
+  <div class="wrap">
+    <div class="copy t-stagger">
+      <p class="kicker t-stagger-line">Habitude</p>
+      <h2 class="t-stagger-line t-stagger-line--2">Quinze minutes, une flamme.</h2>
+      <p class="t-stagger-line t-stagger-line--3">Lance le minuteur, pose le téléphone, lis. Chaque jour de lecture garde ta flamme allumée, et plus tu lis, plus elle change de couleur.</p>
+      <ul class="points t-stagger-line t-stagger-line--4">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Objectif en minutes ou en pages, à ton rythme</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sons d'ambiance : pluie, cheminée, café</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Un ticket de lecture à partager après chaque séance</li>
+      </ul>
+    </div>
+    <div class="visual">
+      <div class="phone"><img src="assets/minuteur.webp" alt="Le minuteur de lecture en mode sombre : 17 min 12, objectif atteint, sons Silence, Pluie et Cheminée." width="600" height="1301" loading="lazy"></div>
+      <div class="phone lift"><img src="assets/ticket.webp" alt="Un ticket de lecture : 121 jours de lecture d'affilée, avec Les Misérables." width="600" height="1301" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip" id="relectures">
+  <div class="wrap">
+    <div class="copy t-stagger">
+      <p class="kicker t-stagger-line">Séries et relectures</p>
+      <h2 class="t-stagger-line t-stagger-line--2">Les livres relus comptent aussi.</h2>
+      <p class="t-stagger-line t-stagger-line--3">Relis ton livre de chevet et Plumeo tamponne sa couverture. Pour les mangas et les sagas, suis chaque tome et vois tout de suite celui qui te manque.</p>
+    </div>
+    <div class="visual t-stagger">
+      <div class="stamp-stage">
+        <img src="assets/couverture.webp" alt="La couverture de L'Étranger d'Albert Camus dans Plumeo, tamponnée « Lu 3× »." width="480" height="476" loading="lazy">
+        <span class="stamp" aria-hidden="true">LU 3×</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="recaps">
+  <div class="wrap">
+    <div class="copy t-stagger">
+      <p class="kicker t-stagger-line">Récaps et badges</p>
+      <h2 class="t-stagger-line t-stagger-line--2">Ton mois en livres.</h2>
+      <p class="t-stagger-line t-stagger-line--3">Le 1er de chaque mois, ton récap t'attend : pages lues, livres terminés, couvertures du mois. Et en chemin, une trentaine de badges à collectionner.</p>
+    </div>
+    <div class="visual">
+      <div class="phone"><img src="assets/recaps.webp" alt="Le récap de novembre 2026 : 1065 pages lues et 6 livres terminés." width="600" height="1301" loading="lazy"></div>
+      <div class="phone lift"><img src="assets/badges.webp" alt="La collection de badges : Parchemin, Sceau de cire, Noctambule, Détective et d'autres." width="600" height="1301" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="video" id="video">
+  <div class="wrap t-stagger">
+    <h2 class="sec-title t-stagger-line">Plumeo en 20 secondes</h2>
+    <p class="t-stagger-line t-stagger-line--2">Scanner, ranger, citer, relire : le tour de l'app en une courte vidéo.</p>
+    <div class="video-frame t-stagger-line t-stagger-line--3">
+      <video src="assets/plumeo-20s.mp4" poster="assets/poster.webp" controls muted playsinline preload="metadata" width="720" height="900"></video>
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="plus">
+  <div class="wrap">
+    <div class="intro t-stagger">
+      <h2 class="sec-title t-stagger-line">Gratuit pour commencer.</h2>
+      <p class="t-stagger-line t-stagger-line--2">Plumeo est gratuit jusqu'à 30 livres. Plumeo Plus ouvre tout le reste, quand tu en as envie.</p>
+    </div>
+    <div class="grid2">
+      <div class="plan">
+        <h3>Gratuit</h3>
+        <p class="sub">Tout pour bien démarrer</p>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Jusqu'à 30 livres</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Scan du code-barres et couvertures</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Citations en photo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Minuteur, flamme et badges</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Séries et relectures</li>
+        </ul>
+      </div>
+      <div class="plan plus">
+        <span class="badge">Plumeo Plus</span>
+        <h3>Toute ta bibliothèque</h3>
+        <p class="sub">Abonnement mensuel ou annuel</p>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Livres illimités</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Récaps du mois et de l'année</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Explication IA de tes citations</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Tous les thèmes et styles de cartes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sons d'ambiance en plus et aucune publicité</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">L'abonnement est payé avec ton compte Apple et se gère dans les réglages de ton iPhone.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="sec-title" style="text-align:center;margin-bottom:34px">Questions</h2>
+    <div class="list">
+      <details>
+        <summary>Plumeo est-il vraiment gratuit ?</summary>
+        <p>Oui. Tu peux ranger jusqu'à 30 livres, scanner, garder des citations et entretenir ta flamme sans payer. Plumeo Plus est facultatif.</p>
+      </details>
+      <details>
+        <summary>Je viens de Goodreads ou de Babelio. Je garde mes livres ?</summary>
+        <p>Oui. Exporte ta bibliothèque en fichier CSV, puis ouvre Réglages, Importer dans Plumeo et choisis les livres à garder.</p>
+      </details>
+      <details>
+        <summary>Et sur Android ?</summary>
+        <p>La version Android arrive bientôt. Plumeo est disponible dès maintenant sur iPhone.</p>
+      </details>
+      <details>
+        <summary>Comment résilier Plumeo Plus ?</summary>
+        <p>Ouvre l'app Réglages de ton iPhone, touche ton nom, puis Abonnements. Tu peux y résilier quand tu veux, au moins 24 heures avant la fin de la période en cours.</p>
+      </details>
+      <details>
+        <summary>Où sont mes données ?</summary>
+        <p>Tout est expliqué dans la <a href="https://djeabdel0.github.io/ex-libris-legal/">politique de confidentialité</a>. Tu peux supprimer ton compte et ses données à tout moment depuis l'app.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap t-stagger">
+    <img class="t-stagger-line" src="assets/icone.png" alt="" width="96" height="96">
+    <h2 class="t-stagger-line t-stagger-line--2">Ton prochain livre t'attend.</h2>
+    <p class="t-stagger-line t-stagger-line--3">Gratuit sur iPhone. Android bientôt.</p>
+    <div class="cta-row t-stagger-line t-stagger-line--4">
+      <a class="btn btn-light" href="https://apps.apple.com/app/id6846949698">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Télécharger sur l'App Store
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icone.png" alt="" width="32" height="32">Plumeo</a>
+    <nav aria-label="Liens utiles">
+      <a href="https://djeabdel0.github.io/ex-libris-legal/">Confidentialité</a>
+      <a href="https://djeabdel0.github.io/ex-libris-legal/#assistance">Assistance</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions d'utilisation</a>
+    </nav>
+    <p class="legal">© 2026 Plumeo · Fait par un développeur indépendant. App Store et iPhone sont des marques d'Apple Inc.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var blocks=document.querySelectorAll('.t-stagger');
+  if(!('IntersectionObserver' in window)){blocks.forEach(function(b){b.classList.add('is-shown')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-shown'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -12% 0px',threshold:0.15});
+  blocks.forEach(function(b){io.observe(b)});
+  var v=document.querySelector('.video video');
+  if(v && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){v.play().catch(function(){})} else {v.pause()} })},{threshold:.5}).observe(v);
+  }
+})();
+</script>
+</body>
+</html>
