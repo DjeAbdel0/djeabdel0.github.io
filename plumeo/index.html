@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plumeo · Souviens-toi de chaque livre</title>
-<meta name="claude:search" content="Site vitrine de Plumeo, une app iPhone pour les lecteurs de livres papier. La page présente le scan de code-barres, les citations, le minuteur avec flamme quotidienne, les relectures et les récaps, avec des captures de l'app, une vidéo et les formules Gratuit et Plus. Style landing page d'app, ciel violet du soir et papier crème.">
-<meta name="description" content="Plumeo range tes livres papier : scan du code-barres, citations en photo, séries, relectures et une flamme de lecture quotidienne. Gratuit sur iPhone.">
+<title>Plumeo · Remember every book</title>
+<meta name="claude:search" content="Landing page for Plumeo, an iPhone app for readers of paper books, in English with a French switch. It presents barcode scanning, quotes, the reading timer with a daily flame, rereads and recaps, with app screenshots, a video and the Free and Plus plans. App landing page style, evening purple sky and cream paper.">
+<meta name="description" content="Plumeo organises your paper books: barcode scanning, quotes from photos, series, rereads and a daily reading flame. Free on iPhone.">
 <meta name="apple-itunes-app" content="app-id=6846949698">
 <meta name="theme-color" content="#F9F6F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Plumeo · Souviens-toi de chaque livre">
-<meta property="og:description" content="Scanne tes livres, garde tes plus belles phrases et lis un peu chaque jour. Gratuit sur iPhone.">
+<meta property="og:title" content="Plumeo · Remember every book">
+<meta property="og:description" content="Scan your books, keep your favourite lines and read a little every day. Free on iPhone.">
 <meta property="og:image" content="assets/poster.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -48,12 +48,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav .wrap{display:flex;align-items:center;gap:18px;min-height:56px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 1.25rem/1 var(--serif);min-height:44px}
 .brand img{width:32px;height:32px}
-.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav nav{margin-left:auto}.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .nav ul a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:.9375rem;border-radius:10px}
 .nav ul a:hover{background:var(--card)}
 .nav .get{margin-left:6px}
-@media (max-width:760px){.nav ul{display:none}.nav .get{margin-left:auto}}
+@media (max-width:760px){.nav nav{display:none}.nav .get{margin-left:auto}}
 
+.lang{min-width:44px;min-height:44px;margin-left:6px;border:0;border-radius:999px;background:var(--card);color:var(--ink);font:700 .875rem/1 var(--sans);cursor:pointer;padding:0 12px}
+.lang:hover{background:var(--line)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 1rem/1 var(--sans);text-decoration:none;transition:transform .2s var(--stagger-ease),background-color .2s}
 .btn:active{transform:scale(.97)}
 .btn-ink{background:var(--ink);color:var(--bg)}
@@ -192,20 +194,21 @@ footer .legal{flex-basis:100%;margin:0}
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
-<a class="skip" href="#contenu">Aller au contenu</a>
+<a class="skip" href="#contenu" data-i18n="skip">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Plumeo, haut de page"><img src="assets/icone.png" alt="" width="32" height="32">Plumeo</a>
-    <nav aria-label="Sections">
+    <a class="brand" href="#top" data-i18n-aria="brandAria" aria-label="Plumeo, back to top"><img src="assets/icone.png" alt="" width="32" height="32">Plumeo</a>
+    <nav aria-label="Sections" data-i18n-aria="navAria">
       <ul>
-        <li><a href="#scan">Fonctionnalités</a></li>
-        <li><a href="#video">Vidéo</a></li>
+        <li><a href="#scan" data-i18n="navFeatures">Features</a></li>
+        <li><a href="#video" data-i18n="navVideo">Video</a></li>
         <li><a href="#plus">Plumeo Plus</a></li>
-        <li><a href="#faq">Questions</a></li>
+        <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
       </ul>
     </nav>
-    <a class="btn btn-ink btn-small get" href="https://apps.apple.com/app/id6846949698">Télécharger</a>
+    <a class="btn btn-ink btn-small get" href="https://apps.apple.com/app/id6846949698" data-i18n="get">Download</a>
+    <button class="lang" type="button" id="lang" aria-label="Afficher le site en français" lang="fr">FR</button>
   </div>
 </header>
 
@@ -214,18 +217,18 @@ footer .legal{flex-basis:100%;margin:0}
   <div class="stars" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy t-stagger">
-      <img class="hero-icon t-stagger-line" src="assets/icone.png" alt="Icône de l'app Plumeo" width="84" height="84">
-      <p class="eyebrow t-stagger-line t-stagger-line--2">L'app des livres papier</p>
-      <h1 class="t-stagger-line t-stagger-line--2">Souviens-toi de <em>chaque</em> livre.</h1>
-      <p class="lede t-stagger-line t-stagger-line--3">Scanne tes livres, garde tes plus belles phrases et lis un peu chaque jour. Plumeo range ta bibliothèque et allume une flamme à chaque séance de lecture.</p>
+      <img class="hero-icon t-stagger-line" src="assets/icone.png" alt="Plumeo app icon" data-i18n-alt="iconAlt" width="84" height="84">
+      <p class="eyebrow t-stagger-line t-stagger-line--2" data-i18n="eyebrow">For readers of paper books</p>
+      <h1 class="t-stagger-line t-stagger-line--2" data-i18n="h1">Remember <em>every</em> book.</h1>
+      <p class="lede t-stagger-line t-stagger-line--3" data-i18n="lede">Scan your books, keep your favourite lines and read a little every day. Plumeo organises your library and lights a flame for every reading session.</p>
       <div class="cta-row t-stagger-line t-stagger-line--4">
         <a class="btn btn-light" href="https://apps.apple.com/app/id6846949698">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          Télécharger sur l'App Store
+          <span data-i18n="store">Download on the App Store</span>
         </a>
-        <a class="btn btn-ghost" href="#video">Voir la vidéo</a>
+        <a class="btn btn-ghost" href="#video" data-i18n="watch">Watch the video</a>
       </div>
-      <p class="note t-stagger-line t-stagger-line--4">Gratuit sur iPhone · Android bientôt</p>
+      <p class="note t-stagger-line t-stagger-line--4" data-i18n="note">Free on iPhone · Android coming soon</p>
     </div>
     <div class="hero-phones" aria-hidden="true">
       <div class="phone p2"><img src="assets/minuteur.webp" alt="" width="600" height="1301"></div>
@@ -237,18 +240,18 @@ footer .legal{flex-basis:100%;margin:0}
 <section class="feature" id="scan">
   <div class="wrap">
     <div class="copy t-stagger">
-      <p class="kicker t-stagger-line">Bibliothèque</p>
-      <h2 class="t-stagger-line t-stagger-line--2">Scanne. C'est rangé.</h2>
-      <p class="t-stagger-line t-stagger-line--3">Vise le code-barres au dos du livre : le titre, l'auteur et la couverture arrivent tout seuls. En librairie, Plumeo te dit tout de suite si tu l'as déjà.</p>
+      <p class="kicker t-stagger-line" data-i18n="k1">Library</p>
+      <h2 class="t-stagger-line t-stagger-line--2" data-i18n="h2a">Scan it. It's shelved.</h2>
+      <p class="t-stagger-line t-stagger-line--3" data-i18n="p1">Point at the barcode on the back: title, author and cover appear on their own. In a bookshop, Plumeo tells you right away if you already own it.</p>
       <ul class="points t-stagger-line t-stagger-line--4">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>À lire, en cours, lu ou abandonné, en un geste</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Vue couvertures ou vue étagère</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Import depuis Goodreads ou Babelio</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="p1a">To read, reading, read or dropped, in one tap</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="p1b">Cover view or bookshelf view</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="p1c">Import from Goodreads or Babelio</span></li>
       </ul>
     </div>
     <div class="visual">
-      <div class="phone"><img src="assets/bibliotheque.webp" alt="La bibliothèque Plumeo : 186 livres affichés en couvertures, avec les filtres Tous, En cours et Lus." width="600" height="1301" loading="lazy"></div>
-      <div class="phone lift"><img src="assets/import.webp" alt="L'écran d'import : choisir les livres à garder depuis un fichier Goodreads." width="600" height="1301" loading="lazy"></div>
+      <div class="phone"><img src="assets/bibliotheque.webp" alt="The Plumeo library: 186 books shown as covers, with All, Reading and Read filters." data-i18n-alt="a1" width="600" height="1301" loading="lazy"></div>
+      <div class="phone lift"><img src="assets/import.webp" alt="The import screen: choosing which books to keep from a Goodreads file." data-i18n-alt="a2" width="600" height="1301" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -256,15 +259,15 @@ footer .legal{flex-basis:100%;margin:0}
 <section class="feature flip" id="citations">
   <div class="wrap">
     <div class="copy t-stagger">
-      <p class="kicker t-stagger-line">Citations</p>
-      <h2 class="t-stagger-line t-stagger-line--2">Garde les phrases qui comptent.</h2>
-      <p class="t-stagger-line t-stagger-line--3">Prends la page en photo, surligne la phrase du doigt : elle devient une citation, rangée avec son livre et sa page. Partage-la en carte, en story ou à tes amis.</p>
+      <p class="kicker t-stagger-line" data-i18n="k2">Quotes</p>
+      <h2 class="t-stagger-line t-stagger-line--2" data-i18n="h2b">Keep the lines that matter.</h2>
+      <p class="t-stagger-line t-stagger-line--3" data-i18n="p2">Snap the page, highlight the sentence with your finger: it becomes a quote, saved with its book and page. Share it as a card, in a story or with friends.</p>
     </div>
-    <div class="quote-stage" role="img" aria-label="Exemple de carte citation : « Aimer ou avoir aimé, cela suffit. » Victor Hugo, Les Misérables.">
+    <div class="quote-stage" role="img" aria-label="Example quote card: “Pride, not vanity.” Jane Austen, Pride and Prejudice." data-i18n-aria="qAria">
       <div class="page-lines" aria-hidden="true"></div>
       <figure class="qcard" aria-hidden="true">
-        <blockquote><mark>Aimer ou avoir aimé, cela suffit.</mark> Ne demandez rien ensuite.</blockquote>
-        <figcaption><b>Victor Hugo</b>Les Misérables · p. 376</figcaption>
+        <blockquote data-i18n="quote"><mark>I declare after all there is no enjoyment like reading!</mark></blockquote>
+        <figcaption data-i18n="qcap"><b>Jane Austen</b>Pride and Prejudice · p. 62</figcaption>
         <span class="brandmark">Plumeo</span>
       </figure>
     </div>
@@ -274,18 +277,18 @@ footer .legal{flex-basis:100%;margin:0}
 <section class="feature" id="flamme">
   <div class="wrap">
     <div class="copy t-stagger">
-      <p class="kicker t-stagger-line">Habitude</p>
-      <h2 class="t-stagger-line t-stagger-line--2">Quinze minutes, une flamme.</h2>
-      <p class="t-stagger-line t-stagger-line--3">Lance le minuteur, pose le téléphone, lis. Chaque jour de lecture garde ta flamme allumée, et plus tu lis, plus elle change de couleur.</p>
+      <p class="kicker t-stagger-line" data-i18n="k3">Habit</p>
+      <h2 class="t-stagger-line t-stagger-line--2" data-i18n="h2c">Fifteen minutes, one flame.</h2>
+      <p class="t-stagger-line t-stagger-line--3" data-i18n="p3">Start the timer, put the phone down, read. Every reading day keeps your flame alight, and the more you read, the more it changes colour.</p>
       <ul class="points t-stagger-line t-stagger-line--4">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Objectif en minutes ou en pages, à ton rythme</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sons d'ambiance : pluie, cheminée, café</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Un ticket de lecture à partager après chaque séance</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="p3a">A goal in minutes or pages, at your own pace</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="p3b">Ambient sounds: rain, fireplace, café</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="p3c">A reading ticket to share after each session</span></li>
       </ul>
     </div>
     <div class="visual">
-      <div class="phone"><img src="assets/minuteur.webp" alt="Le minuteur de lecture en mode sombre : 17 min 12, objectif atteint, sons Silence, Pluie et Cheminée." width="600" height="1301" loading="lazy"></div>
-      <div class="phone lift"><img src="assets/ticket.webp" alt="Un ticket de lecture : 121 jours de lecture d'affilée, avec Les Misérables." width="600" height="1301" loading="lazy"></div>
+      <div class="phone"><img src="assets/minuteur.webp" alt="The reading timer in dark mode: 17:12, goal reached, with Silence, Rain and Fireplace sounds." data-i18n-alt="a3" width="600" height="1301" loading="lazy"></div>
+      <div class="phone lift"><img src="assets/ticket.webp" alt="A reading ticket: 121 days of reading in a row, with Les Misérables." data-i18n-alt="a4" width="600" height="1301" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -293,14 +296,14 @@ footer .legal{flex-basis:100%;margin:0}
 <section class="feature flip" id="relectures">
   <div class="wrap">
     <div class="copy t-stagger">
-      <p class="kicker t-stagger-line">Séries et relectures</p>
-      <h2 class="t-stagger-line t-stagger-line--2">Les livres relus comptent aussi.</h2>
-      <p class="t-stagger-line t-stagger-line--3">Relis ton livre de chevet et Plumeo tamponne sa couverture. Pour les mangas et les sagas, suis chaque tome et vois tout de suite celui qui te manque.</p>
+      <p class="kicker t-stagger-line" data-i18n="k4">Series and rereads</p>
+      <h2 class="t-stagger-line t-stagger-line--2" data-i18n="h2d">Rereads count too.</h2>
+      <p class="t-stagger-line t-stagger-line--3" data-i18n="p4">Reread your favourite book and Plumeo stamps its cover. For manga and sagas, track every volume and see at a glance which one you're missing.</p>
     </div>
     <div class="visual t-stagger">
       <div class="stamp-stage">
-        <img src="assets/couverture.webp" alt="La couverture de L'Étranger d'Albert Camus dans Plumeo, tamponnée « Lu 3× »." width="480" height="476" loading="lazy">
-        <span class="stamp" aria-hidden="true">LU 3×</span>
+        <img src="assets/couverture.webp" alt="The cover of The Stranger by Albert Camus in Plumeo, stamped “Read 3×”." data-i18n-alt="a5" width="480" height="476" loading="lazy">
+        <span class="stamp" aria-hidden="true" data-i18n="stamp">READ 3×</span>
       </div>
     </div>
   </div>
@@ -309,21 +312,21 @@ footer .legal{flex-basis:100%;margin:0}
 <section class="feature" id="recaps">
   <div class="wrap">
     <div class="copy t-stagger">
-      <p class="kicker t-stagger-line">Récaps et badges</p>
-      <h2 class="t-stagger-line t-stagger-line--2">Ton mois en livres.</h2>
-      <p class="t-stagger-line t-stagger-line--3">Le 1er de chaque mois, ton récap t'attend : pages lues, livres terminés, couvertures du mois. Et en chemin, une trentaine de badges à collectionner.</p>
+      <p class="kicker t-stagger-line" data-i18n="k5">Recaps and badges</p>
+      <h2 class="t-stagger-line t-stagger-line--2" data-i18n="h2e">Your month in books.</h2>
+      <p class="t-stagger-line t-stagger-line--3" data-i18n="p5">On the 1st of every month, your recap is waiting: pages read, books finished, the month's covers. And along the way, some thirty badges to collect.</p>
     </div>
     <div class="visual">
-      <div class="phone"><img src="assets/recaps.webp" alt="Le récap de novembre 2026 : 1065 pages lues et 6 livres terminés." width="600" height="1301" loading="lazy"></div>
-      <div class="phone lift"><img src="assets/badges.webp" alt="La collection de badges : Parchemin, Sceau de cire, Noctambule, Détective et d'autres." width="600" height="1301" loading="lazy"></div>
+      <div class="phone"><img src="assets/recaps.webp" alt="The November 2026 recap: 1,065 pages read and 6 books finished." data-i18n-alt="a6" width="600" height="1301" loading="lazy"></div>
+      <div class="phone lift"><img src="assets/badges.webp" alt="The badge collection: Parchment, Wax seal, Night owl, Detective and more." data-i18n-alt="a7" width="600" height="1301" loading="lazy"></div>
     </div>
   </div>
 </section>
 
 <section class="video" id="video">
   <div class="wrap t-stagger">
-    <h2 class="sec-title t-stagger-line">Plumeo en 20 secondes</h2>
-    <p class="t-stagger-line t-stagger-line--2">Scanner, ranger, citer, relire : le tour de l'app en une courte vidéo.</p>
+    <h2 class="sec-title t-stagger-line" data-i18n="vt">Plumeo in 20 seconds</h2>
+    <p class="t-stagger-line t-stagger-line--2" data-i18n="vp">Scan, shelve, quote, reread: the app in one short video.</p>
     <div class="video-frame t-stagger-line t-stagger-line--3">
       <video src="assets/plumeo-20s.mp4" poster="assets/poster.webp" controls muted playsinline preload="metadata" width="720" height="900"></video>
     </div>
@@ -333,62 +336,47 @@ footer .legal{flex-basis:100%;margin:0}
 <section class="plans" id="plus">
   <div class="wrap">
     <div class="intro t-stagger">
-      <h2 class="sec-title t-stagger-line">Gratuit pour commencer.</h2>
-      <p class="t-stagger-line t-stagger-line--2">Plumeo est gratuit jusqu'à 30 livres. Plumeo Plus ouvre tout le reste, quand tu en as envie.</p>
+      <h2 class="sec-title t-stagger-line" data-i18n="pt">Free to start.</h2>
+      <p class="t-stagger-line t-stagger-line--2" data-i18n="pp">Plumeo is free for up to 30 books. Plumeo Plus opens up everything else, whenever you want it.</p>
     </div>
     <div class="grid2">
       <div class="plan">
-        <h3>Gratuit</h3>
-        <p class="sub">Tout pour bien démarrer</p>
+        <h3 data-i18n="f">Free</h3>
+        <p class="sub" data-i18n="fs">Everything to get started</p>
         <ul class="points">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Jusqu'à 30 livres</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Scan du code-barres et couvertures</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Citations en photo</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Minuteur, flamme et badges</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Séries et relectures</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="f1">Up to 30 books</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="f2">Barcode scan and covers</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="f3">Quotes from photos</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="f4">Timer, flame and badges</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="f5">Series and rereads</span></li>
         </ul>
       </div>
       <div class="plan plus">
         <span class="badge">Plumeo Plus</span>
-        <h3>Toute ta bibliothèque</h3>
-        <p class="sub">Abonnement mensuel ou annuel</p>
+        <h3 data-i18n="pl">Your whole library</h3>
+        <p class="sub" data-i18n="pls">Monthly or yearly subscription</p>
         <ul class="points">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Livres illimités</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Récaps du mois et de l'année</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Explication IA de tes citations</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Tous les thèmes et styles de cartes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sons d'ambiance en plus et aucune publicité</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="l1">Unlimited books</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="l2">Monthly and yearly recaps</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="l3">AI explanations of your quotes</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="l4">All themes and card styles</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="l5">More ambient sounds and no ads</span></li>
         </ul>
       </div>
     </div>
-    <p class="fine">L'abonnement est payé avec ton compte Apple et se gère dans les réglages de ton iPhone.</p>
+    <p class="fine" data-i18n="fine">The subscription is paid with your Apple Account and managed in your iPhone's Settings.</p>
   </div>
 </section>
 
 <section class="faq" id="faq">
   <div class="wrap">
-    <h2 class="sec-title" style="text-align:center;margin-bottom:34px">Questions</h2>
+    <h2 class="sec-title" style="text-align:center;margin-bottom:34px" data-i18n="qt">Questions</h2>
     <div class="list">
-      <details>
-        <summary>Plumeo est-il vraiment gratuit ?</summary>
-        <p>Oui. Tu peux ranger jusqu'à 30 livres, scanner, garder des citations et entretenir ta flamme sans payer. Plumeo Plus est facultatif.</p>
-      </details>
-      <details>
-        <summary>Je viens de Goodreads ou de Babelio. Je garde mes livres ?</summary>
-        <p>Oui. Exporte ta bibliothèque en fichier CSV, puis ouvre Réglages, Importer dans Plumeo et choisis les livres à garder.</p>
-      </details>
-      <details>
-        <summary>Et sur Android ?</summary>
-        <p>La version Android arrive bientôt. Plumeo est disponible dès maintenant sur iPhone.</p>
-      </details>
-      <details>
-        <summary>Comment résilier Plumeo Plus ?</summary>
-        <p>Ouvre l'app Réglages de ton iPhone, touche ton nom, puis Abonnements. Tu peux y résilier quand tu veux, au moins 24 heures avant la fin de la période en cours.</p>
-      </details>
-      <details>
-        <summary>Où sont mes données ?</summary>
-        <p>Tout est expliqué dans la <a href="https://djeabdel0.github.io/ex-libris-legal/">politique de confidentialité</a>. Tu peux supprimer ton compte et ses données à tout moment depuis l'app.</p>
-      </details>
+      <details><summary data-i18n="q1">Is Plumeo really free?</summary><p data-i18n="r1">Yes. You can keep up to 30 books, scan, save quotes and keep your flame alight without paying. Plumeo Plus is optional.</p></details>
+      <details><summary data-i18n="q2">I'm coming from Goodreads or Babelio. Do I keep my books?</summary><p data-i18n="r2">Yes. Export your library as a CSV file, then open Settings, Import in Plumeo and pick the books to keep.</p></details>
+      <details><summary data-i18n="q3">What about Android?</summary><p data-i18n="r3">The Android version is coming soon. Plumeo is available on iPhone today.</p></details>
+      <details><summary data-i18n="q4">How do I cancel Plumeo Plus?</summary><p data-i18n="r4">Open the Settings app on your iPhone, tap your name, then Subscriptions. You can cancel any time, at least 24 hours before the current period ends.</p></details>
+      <details><summary data-i18n="q5">Where is my data?</summary><p data-i18n="r5">It's all explained in the <a href="https://djeabdel0.github.io/ex-libris-legal/">privacy policy</a>. You can delete your account and its data at any time from the app.</p></details>
     </div>
   </div>
 </section>
@@ -396,12 +384,12 @@ footer .legal{flex-basis:100%;margin:0}
 <section class="final">
   <div class="wrap t-stagger">
     <img class="t-stagger-line" src="assets/icone.png" alt="" width="96" height="96">
-    <h2 class="t-stagger-line t-stagger-line--2">Ton prochain livre t'attend.</h2>
-    <p class="t-stagger-line t-stagger-line--3">Gratuit sur iPhone. Android bientôt.</p>
+    <h2 class="t-stagger-line t-stagger-line--2" data-i18n="ft">Your next book is waiting.</h2>
+    <p class="t-stagger-line t-stagger-line--3" data-i18n="fp">Free on iPhone. Android coming soon.</p>
     <div class="cta-row t-stagger-line t-stagger-line--4">
       <a class="btn btn-light" href="https://apps.apple.com/app/id6846949698">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        Télécharger sur l'App Store
+        <span data-i18n="store">Download on the App Store</span>
       </a>
     </div>
   </div>
@@ -411,14 +399,97 @@ footer .legal{flex-basis:100%;margin:0}
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/icone.png" alt="" width="32" height="32">Plumeo</a>
-    <nav aria-label="Liens utiles">
-      <a href="https://djeabdel0.github.io/ex-libris-legal/">Confidentialité</a>
-      <a href="https://djeabdel0.github.io/ex-libris-legal/#assistance">Assistance</a>
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions d'utilisation</a>
+    <nav aria-label="Useful links" data-i18n-aria="footAria">
+      <a href="https://djeabdel0.github.io/ex-libris-legal/" data-i18n="privacy">Privacy</a>
+      <a href="https://djeabdel0.github.io/ex-libris-legal/" data-i18n="support">Support</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-i18n="terms">Terms of use</a>
     </nav>
-    <p class="legal">© 2026 Plumeo · Fait par un développeur indépendant. App Store et iPhone sont des marques d'Apple Inc.</p>
+    <p class="legal" data-i18n="legal">© 2026 Plumeo · Made by an independent developer. App Store and iPhone are trademarks of Apple Inc.</p>
   </div>
 </footer>
+
+
+<script>
+{
+  const FR = {
+    skip:"Aller au contenu", brandAria:"Plumeo, haut de page", navAria:"Sections", footAria:"Liens utiles",
+    navFeatures:"Fonctionnalités", navVideo:"Vidéo", navFaq:"Questions", get:"Télécharger",
+    iconAlt:"Icône de l'app Plumeo", eyebrow:"L'app des livres papier",
+    h1:"Souviens-toi de <em>chaque</em> livre.",
+    lede:"Scanne tes livres, garde tes plus belles phrases et lis un peu chaque jour. Plumeo range ta bibliothèque et allume une flamme à chaque séance de lecture.",
+    store:"Télécharger sur l'App Store", watch:"Voir la vidéo", note:"Gratuit sur iPhone · Android bientôt",
+    k1:"Bibliothèque", h2a:"Scanne. C'est rangé.",
+    p1:"Vise le code-barres au dos du livre : le titre, l'auteur et la couverture arrivent tout seuls. En librairie, Plumeo te dit tout de suite si tu l'as déjà.",
+    p1a:"À lire, en cours, lu ou abandonné, en un geste", p1b:"Vue couvertures ou vue étagère", p1c:"Import depuis Goodreads ou Babelio",
+    a1:"La bibliothèque Plumeo : 186 livres affichés en couvertures, avec les filtres Tous, En cours et Lus.",
+    a2:"L'écran d'import : choisir les livres à garder depuis un fichier Goodreads.",
+    k2:"Citations", h2b:"Garde les phrases qui comptent.",
+    p2:"Prends la page en photo, surligne la phrase du doigt : elle devient une citation, rangée avec son livre et sa page. Partage-la en carte, en story ou à tes amis.",
+    qAria:"Exemple de carte citation : « Aimer ou avoir aimé, cela suffit. » Victor Hugo, Les Misérables.",
+    quote:"<mark>Aimer ou avoir aimé, cela suffit.</mark> Ne demandez rien ensuite.",
+    qcap:"<b>Victor Hugo</b>Les Misérables · p. 376",
+    k3:"Habitude", h2c:"Quinze minutes, une flamme.",
+    p3:"Lance le minuteur, pose le téléphone, lis. Chaque jour de lecture garde ta flamme allumée, et plus tu lis, plus elle change de couleur.",
+    p3a:"Objectif en minutes ou en pages, à ton rythme", p3b:"Sons d'ambiance : pluie, cheminée, café", p3c:"Un ticket de lecture à partager après chaque séance",
+    a3:"Le minuteur de lecture en mode sombre : 17 min 12, objectif atteint, sons Silence, Pluie et Cheminée.",
+    a4:"Un ticket de lecture : 121 jours de lecture d'affilée, avec Les Misérables.",
+    k4:"Séries et relectures", h2d:"Les livres relus comptent aussi.",
+    p4:"Relis ton livre de chevet et Plumeo tamponne sa couverture. Pour les mangas et les sagas, suis chaque tome et vois tout de suite celui qui te manque.",
+    a5:"La couverture de L'Étranger d'Albert Camus dans Plumeo, tamponnée « Lu 3× ».", stamp:"LU 3×",
+    k5:"Récaps et badges", h2e:"Ton mois en livres.",
+    p5:"Le 1er de chaque mois, ton récap t'attend : pages lues, livres terminés, couvertures du mois. Et en chemin, une trentaine de badges à collectionner.",
+    a6:"Le récap de novembre 2026 : 1065 pages lues et 6 livres terminés.",
+    a7:"La collection de badges : Parchemin, Sceau de cire, Noctambule, Détective et d'autres.",
+    vt:"Plumeo en 20 secondes", vp:"Scanner, ranger, citer, relire : le tour de l'app en une courte vidéo (en anglais).",
+    pt:"Gratuit pour commencer.", pp:"Plumeo est gratuit jusqu'à 30 livres. Plumeo Plus ouvre tout le reste, quand tu en as envie.",
+    f:"Gratuit", fs:"Tout pour bien démarrer", f1:"Jusqu'à 30 livres", f2:"Scan du code-barres et couvertures", f3:"Citations en photo", f4:"Minuteur, flamme et badges", f5:"Séries et relectures",
+    pl:"Toute ta bibliothèque", pls:"Abonnement mensuel ou annuel", l1:"Livres illimités", l2:"Récaps du mois et de l'année", l3:"Explication IA de tes citations", l4:"Tous les thèmes et styles de cartes", l5:"Sons d'ambiance en plus et aucune publicité",
+    fine:"L'abonnement est payé avec ton compte Apple et se gère dans les réglages de ton iPhone.",
+    qt:"Questions",
+    q1:"Plumeo est-il vraiment gratuit ?", r1:"Oui. Tu peux ranger jusqu'à 30 livres, scanner, garder des citations et entretenir ta flamme sans payer. Plumeo Plus est facultatif.",
+    q2:"Je viens de Goodreads ou de Babelio. Je garde mes livres ?", r2:"Oui. Exporte ta bibliothèque en fichier CSV, puis ouvre Réglages, Importer dans Plumeo et choisis les livres à garder.",
+    q3:"Et sur Android ?", r3:"La version Android arrive bientôt. Plumeo est disponible dès maintenant sur iPhone.",
+    q4:"Comment résilier Plumeo Plus ?", r4:"Ouvre l'app Réglages de ton iPhone, touche ton nom, puis Abonnements. Tu peux y résilier quand tu veux, au moins 24 heures avant la fin de la période en cours.",
+    q5:"Où sont mes données ?", r5:"Tout est expliqué dans la <a href=\"https://djeabdel0.github.io/ex-libris-legal/\">politique de confidentialité</a>. Tu peux supprimer ton compte et ses données à tout moment depuis l'app.",
+    ft:"Ton prochain livre t'attend.", fp:"Gratuit sur iPhone. Android bientôt.",
+    privacy:"Confidentialité", support:"Assistance", terms:"Conditions d'utilisation",
+    legal:"© 2026 Plumeo · Fait par un développeur indépendant. App Store et iPhone sont des marques d'Apple Inc.",
+    title:"Plumeo · Souviens-toi de chaque livre",
+    desc:"Plumeo range tes livres papier : scan du code-barres, citations en photo, séries, relectures et une flamme de lecture quotidienne. Gratuit sur iPhone."
+  };
+  const EN = {};
+  const meta = document.querySelector('meta[name=description]');
+  EN.title = document.title; EN.desc = meta.content;
+  const els = {
+    html: [...document.querySelectorAll('[data-i18n]')],
+    alt: [...document.querySelectorAll('[data-i18n-alt]')],
+    aria: [...document.querySelectorAll('[data-i18n-aria]')]
+  };
+  els.html.forEach(e => EN[e.dataset.i18n] = e.innerHTML);
+  els.alt.forEach(e => EN[e.dataset.i18nAlt] = e.alt);
+  els.aria.forEach(e => EN[e.dataset.i18nAria] = e.getAttribute('aria-label'));
+  const btn = document.getElementById('lang');
+  function apply(lang) {
+    const d = lang === 'fr' ? FR : EN;
+    document.documentElement.lang = lang;
+    els.html.forEach(e => { const k = e.dataset.i18n; if (k in d) e.innerHTML = d[k]; });
+    els.alt.forEach(e => { const k = e.dataset.i18nAlt; if (k in d) e.alt = d[k]; });
+    els.aria.forEach(e => { const k = e.dataset.i18nAria; if (k in d) e.setAttribute('aria-label', d[k]); });
+    document.title = d.title; meta.content = d.desc;
+    btn.textContent = lang === 'fr' ? 'EN' : 'FR';
+    btn.lang = lang === 'fr' ? 'en' : 'fr';
+    btn.setAttribute('aria-label', lang === 'fr' ? 'View the site in English' : 'Afficher le site en français');
+  }
+  let lang = 'en';
+  try { if (localStorage.getItem('plumeo-lang') === 'fr') lang = 'fr'; } catch (e) {}
+  if (lang === 'fr') apply('fr');
+  btn.addEventListener('click', () => {
+    lang = lang === 'fr' ? 'en' : 'fr';
+    apply(lang);
+    try { localStorage.setItem('plumeo-lang', lang); } catch (e) {}
+  });
+}
+</script>
 
 <script>
 (function(){
